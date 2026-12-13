@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar System - 3D Solar System Simulator for iPhone and iPad</title>
+  <meta name="description"
+    content="Solar System: explore the Sun, the 8 planets, Pluto and both Voyager probes in interactive 3D, with scientific data from NASA. Available in English and Vietnamese.">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="vi" href="../index.html">
+  <link rel="icon" href="../assets/images/Earth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050510;
+      color: #ffffff;
+      /* Simple space background effect */
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(29, 78, 216, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(147, 51, 234, 0.15) 0%, transparent 50%);
+    }
+  </style>
+</head>
+
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-40 bg-[#050510]/80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="../assets/images/Earth.png" alt="Solar System logo" class="w-8 h-8 object-contain">
+          <span
+            class="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">Solar
+            System</span>
+        </a>
+        <div class="hidden md:flex items-center gap-2">
+          <a href="#home" class="hover:text-blue-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+          <a href="#features"
+            class="hover:text-blue-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Features</a>
+          <a href="#showcase"
+            class="hover:text-blue-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Explore</a>
+          <a href="privacy.html"
+            class="text-gray-300 hover:text-white transition-colors px-3 py-2 rounded-md text-sm font-medium">Privacy</a>
+          <a href="../index.html" lang="vi" hreflang="vi"
+            class="ml-2 flex items-center gap-1.5 border border-gray-700 hover:border-blue-400 text-gray-300 hover:text-white transition-colors px-3 py-1.5 rounded-full text-xs font-semibold">
+            <i class="fas fa-globe"></i> Tiếng Việt
+          </a>
+        </div>
+        <div class="md:hidden flex items-center gap-2">
+          <a href="../index.html" lang="vi" hreflang="vi"
+            class="border border-gray-700 text-gray-300 px-3 py-1 rounded-full text-xs font-semibold">VI</a>
+          <button id="menuButton" class="text-gray-300 hover:text-white p-2" aria-label="Open menu"
+            aria-expanded="false" aria-controls="mobileMenu">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-800 px-4 py-3 space-y-1">
+      <a href="#home" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Home</a>
+      <a href="#features" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Features</a>
+      <a href="#showcase" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Explore</a>
+      <a href="privacy.html" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Privacy</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 lg:pb-32 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-8 text-center lg:text-left z-10">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Explore the Universe <br>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">Right at
+            Your Fingertips</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0">
+          Watch the Solar System in motion in interactive 3D. Learn about each planet's orbit, rotation and atmosphere,
+          and follow the journey of both Voyager probes, with scientific data compiled from NASA.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+          <!-- TODO: replace "#" with the App Store link (https://apps.apple.com/app/id...) once the app is approved -->
+          <a href="#"
+            class="flex items-center justify-center gap-3 bg-white text-black px-6 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-transform transform hover:scale-105">
+            <i class="fab fa-apple text-2xl"></i>
+            <div class="text-left flex flex-col">
+              <span class="text-[10px] leading-none uppercase">Download on the</span>
+              <span class="text-base leading-tight">App Store</span>
+            </div>
+          </a>
+          <p class="text-sm text-gray-500">Free with ads · iPhone and iPad · iOS 17 or later</p>
+        </div>
+      </div>
+
+      <div class="relative w-full aspect-[4/3] lg:aspect-square">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050510] via-transparent to-transparent z-10 rounded-2xl">
+        </div>
+        <img src="../assets/images/Earth.png" alt="Earth in the Solar System app"
+          class="w-full h-full object-cover rounded-2xl shadow-2xl shadow-blue-900/20">
+
+        <!-- Floating decorative elements -->
+        <div
+          class="absolute -top-6 -right-6 w-24 h-24 bg-blue-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-pulse">
+        </div>
+        <div
+          class="absolute -bottom-8 -left-8 w-32 h-32 bg-purple-500 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-pulse">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-16 bg-[#0a0a1a] border-y border-gray-800/50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold mb-4">Key Features</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Vivid 3D models paired with real astronomical data, made for learning
+          and for exploring.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-blue-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-cube text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Interactive 3D Models</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Rotate, zoom and take a close look at the Sun, the 8 planets,
+            Pluto, the Moon and Saturn's rings, all with detailed surfaces.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-purple-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-purple-900/30 rounded-xl flex items-center justify-center mb-6 text-purple-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-database text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Scientific Data</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Orbital distance, relative size, rotation period, orbital
+            period, surface temperature, atmosphere, rings and moons for every body, compiled from NASA.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-pink-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-pink-900/30 rounded-xl flex items-center justify-center mb-6 text-pink-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-tachometer-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Simulation Controls</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Planets spin and travel along their orbits. Pause, or set the
+            speed from 0.5x to 5x. Sizes and distances are scaled down for easy viewing, not shown to true scale.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-yellow-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-yellow-900/30 rounded-xl flex items-center justify-center mb-6 text-yellow-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-satellite text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Voyager 1 and 2</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Fly alongside the two most distant spacecraft humans have
+            built. See their distance from the Sun, speed, radio signal delay and key mission milestones.</p>
+        </div>
+        <!-- Feature 5 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-green-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-green-900/30 rounded-xl flex items-center justify-center mb-6 text-green-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-language text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">English and Vietnamese</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Switch between English and Vietnamese right inside the app.
+            Learn astronomy and pick up new vocabulary at the same time.</p>
+        </div>
+        <!-- Feature 6 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-cyan-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-cyan-900/30 rounded-xl flex items-center justify-center mb-6 text-cyan-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-mobile-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">iPhone and iPad</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Works in portrait and landscape. No account needed. All models
+            and data are built into the app, so it works offline too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Showcase / Detailed View -->
+  <section id="showcase" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+
+      <!-- Phone Mockup -->
+      <div class="w-full lg:w-1/2 flex justify-center">
+        <div
+          class="relative w-[280px] sm:w-[320px] rounded-[2.5rem] border-[8px] border-gray-800 bg-gray-900 shadow-2xl shadow-purple-900/20 overflow-hidden">
+          <img src="../assets/images/06-voyager-facts-en.png" alt="Voyager 1 information screen in the app"
+            class="w-full h-auto relative z-10">
+        </div>
+      </div>
+
+      <!-- Text Content -->
+      <div class="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+        <div
+          class="inline-block px-4 py-1.5 rounded-full bg-blue-900/30 border border-blue-800/50 text-blue-300 text-sm font-medium mb-2">
+          Intuitive Interface
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold">Go Deeper into Every World</h2>
+        <p class="text-gray-400 text-lg leading-relaxed">
+          Every planet and spacecraft has its own information page, with a 3D model you can rotate and easy-to-read
+          stat cards. Take <strong class="text-white">Voyager 1</strong>, for example:
+        </p>
+        <ul class="space-y-4 text-left inline-block lg:block">
+          <li class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-gray-300">Current distance from the Sun and speed.</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-gray-300">Radio signal delay, heading and launch date.</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-gray-300">Mission timeline and the one-light-day milestone.</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-[#030308] py-10 border-t border-gray-900">
+    <div class="max-w-7xl mx-auto px-4 space-y-6">
+      <div class="text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+          <img src="../assets/images/Earth.png" alt="" class="w-6 h-6 object-contain">
+          <span class="font-semibold text-gray-300">Solar System © 2026</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-500">
+          <a href="mailto:dinhduytoan2207@gmail.com" class="hover:text-white transition-colors">Support</a>
+          <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors">Terms of Use</a>
+        </div>
+      </div>
+      <p class="text-xs text-gray-600 leading-relaxed text-center sm:text-left">
+        Planet textures by
+        <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener"
+          class="underline hover:text-gray-400">Solar System Scope</a>, licensed under
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"
+          class="underline hover:text-gray-400">CC BY 4.0</a>.
+        Voyager 3D model and scientific data courtesy of NASA. This app is not endorsed or sponsored by NASA.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuButton.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) =>
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+      })
+    );
+  </script>
+</body>
+
+</html>

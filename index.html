@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ Mặt Trời - Ứng dụng mô phỏng Hệ Mặt Trời 3D cho iPhone và iPad</title>
+  <meta name="description"
+    content="Hệ Mặt Trời: khám phá Mặt Trời, 8 hành tinh, Sao Diêm Vương và hai tàu Voyager bằng mô hình 3D tương tác, kèm dữ liệu khoa học từ NASA. Song ngữ Việt - Anh.">
+  <link rel="alternate" hreflang="vi" href="index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="icon" href="assets/images/Earth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050510;
+      color: #ffffff;
+      /* Tạo hiệu ứng nền không gian đơn giản */
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(29, 78, 216, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(147, 51, 234, 0.15) 0%, transparent 50%);
+    }
+  </style>
+</head>
+
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-40 bg-[#050510]/80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="assets/images/Earth.png" alt="Logo Hệ Mặt Trời" class="w-8 h-8 object-contain">
+          <span
+            class="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">Hệ
+            Mặt Trời</span>
+        </a>
+        <div class="hidden md:flex items-center gap-2">
+          <a href="#home" class="hover:text-blue-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Trang
+            chủ</a>
+          <a href="#features" class="hover:text-blue-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Tính
+            năng</a>
+          <a href="#showcase" class="hover:text-blue-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Khám
+            phá</a>
+          <a href="privacy.html"
+            class="text-gray-300 hover:text-white transition-colors px-3 py-2 rounded-md text-sm font-medium">Quyền riêng
+            tư</a>
+          <a href="en/index.html" lang="en" hreflang="en"
+            class="ml-2 flex items-center gap-1.5 border border-gray-700 hover:border-blue-400 text-gray-300 hover:text-white transition-colors px-3 py-1.5 rounded-full text-xs font-semibold">
+            <i class="fas fa-globe"></i> English
+          </a>
+        </div>
+        <div class="md:hidden flex items-center gap-2">
+          <a href="en/index.html" lang="en" hreflang="en"
+            class="border border-gray-700 text-gray-300 px-3 py-1 rounded-full text-xs font-semibold">EN</a>
+          <button id="menuButton" class="text-gray-300 hover:text-white p-2" aria-label="Mở menu"
+            aria-expanded="false" aria-controls="mobileMenu">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-800 px-4 py-3 space-y-1">
+      <a href="#home" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Trang chủ</a>
+      <a href="#features" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Tính năng</a>
+      <a href="#showcase" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Khám phá</a>
+      <a href="privacy.html" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-800">Quyền riêng tư</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 lg:pb-32 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-8 text-center lg:text-left z-10">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Khám phá Vũ Trụ <br>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">Ngay
+            Trong Tầm Tay</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0">
+          Ngắm Hệ Mặt Trời chuyển động trong không gian 3D tương tác. Tìm hiểu quỹ đạo, chu kỳ tự quay, khí quyển của
+          từng hành tinh và theo dõi hành trình của hai tàu Voyager, với dữ liệu khoa học tổng hợp từ NASA.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+          <!-- TODO: thay "#" bằng link App Store (https://apps.apple.com/app/id...) sau khi ứng dụng được duyệt -->
+          <a href="#"
+            class="flex items-center justify-center gap-3 bg-white text-black px-6 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-transform transform hover:scale-105">
+            <i class="fab fa-apple text-2xl"></i>
+            <div class="text-left flex flex-col">
+              <span class="text-[10px] leading-none uppercase">Tải về trên</span>
+              <span class="text-base leading-tight">App Store</span>
+            </div>
+          </a>
+          <p class="text-sm text-gray-500">Miễn phí, có quảng cáo · iPhone và iPad · iOS 17 trở lên</p>
+        </div>
+      </div>
+
+      <div class="relative w-full aspect-[4/3] lg:aspect-square">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050510] via-transparent to-transparent z-10 rounded-2xl">
+        </div>
+        <img src="assets/images/Earth.png" alt="Trái Đất trong ứng dụng Hệ Mặt Trời"
+          class="w-full h-full object-cover rounded-2xl shadow-2xl shadow-blue-900/20">
+
+        <!-- Floating decorative elements -->
+        <div
+          class="absolute -top-6 -right-6 w-24 h-24 bg-blue-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50 animate-pulse">
+        </div>
+        <div
+          class="absolute -bottom-8 -left-8 w-32 h-32 bg-purple-500 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-pulse">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-16 bg-[#0a0a1a] border-y border-gray-800/50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold mb-4">Tính năng nổi bật</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Kết hợp mô hình 3D sinh động với dữ liệu thiên văn thực tế, vừa để
+          học vừa để khám phá.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-blue-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-cube text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Mô hình 3D tương tác</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Xoay, thu phóng và quan sát cận cảnh Mặt Trời, 8 hành tinh,
+            Sao Diêm Vương, Mặt Trăng và vành đai Sao Thổ với bề mặt chi tiết.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-purple-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-purple-900/30 rounded-xl flex items-center justify-center mb-6 text-purple-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-database text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Dữ liệu khoa học</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Khoảng cách quỹ đạo, kích thước tương đối, chu kỳ tự quay,
+            chu kỳ quỹ đạo, nhiệt độ bề mặt, khí quyển, vành đai và vệ tinh của từng thiên thể, tổng hợp từ NASA.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-pink-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-pink-900/30 rounded-xl flex items-center justify-center mb-6 text-pink-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-tachometer-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Điều khiển mô phỏng</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Các hành tinh tự quay và chuyển động trên quỹ đạo. Tạm dừng
+            hoặc chỉnh tốc độ từ 0.5x đến 5x. Kích thước và khoảng cách được thu gọn để dễ quan sát, không theo đúng tỉ
+            lệ thật.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-yellow-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-yellow-900/30 rounded-xl flex items-center justify-center mb-6 text-yellow-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-satellite text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Tàu Voyager 1 và 2</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Bay theo hai tàu thăm dò xa nhất của loài người. Xem khoảng
+            cách tới Mặt Trời, vận tốc, độ trễ tín hiệu vô tuyến và các mốc quan trọng của sứ mệnh.</p>
+        </div>
+        <!-- Feature 5 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-green-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-green-900/30 rounded-xl flex items-center justify-center mb-6 text-green-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-language text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Song ngữ Việt - Anh</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Chuyển giữa tiếng Việt và tiếng Anh ngay trong ứng dụng, phù
+            hợp để học thiên văn và luyện từ vựng cùng lúc.</p>
+        </div>
+        <!-- Feature 6 -->
+        <div
+          class="bg-gray-900/50 border border-gray-800 p-8 rounded-2xl hover:border-cyan-500/50 transition-colors group">
+          <div
+            class="w-14 h-14 bg-cyan-900/30 rounded-xl flex items-center justify-center mb-6 text-cyan-400 group-hover:scale-110 transition-transform">
+            <i class="fas fa-mobile-alt text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">iPhone và iPad</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Hỗ trợ màn hình dọc và ngang. Không cần tài khoản. Mô hình
+            và dữ liệu có sẵn trong ứng dụng nên vẫn dùng được khi không có mạng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Showcase / Detailed View -->
+  <section id="showcase" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+
+      <!-- Phone Mockup -->
+      <div class="w-full lg:w-1/2 flex justify-center">
+        <div
+          class="relative w-[280px] sm:w-[320px] rounded-[2.5rem] border-[8px] border-gray-800 bg-gray-900 shadow-2xl shadow-purple-900/20 overflow-hidden">
+          <img src="assets/images/06-voyager-facts.png" alt="Màn hình thông tin tàu Voyager 1 trong ứng dụng"
+            class="w-full h-auto relative z-10">
+        </div>
+      </div>
+
+      <!-- Text Content -->
+      <div class="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+        <div
+          class="inline-block px-4 py-1.5 rounded-full bg-blue-900/30 border border-blue-800/50 text-blue-300 text-sm font-medium mb-2">
+          Giao diện trực quan
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold">Tìm hiểu chuyên sâu từng thiên thể</h2>
+        <p class="text-gray-400 text-lg leading-relaxed">
+          Mỗi hành tinh và mỗi tàu thăm dò đều có trang thông tin riêng, gồm mô hình 3D có thể xoay và các thẻ thông
+          số dễ đọc. Ví dụ với <strong class="text-white">tàu Voyager 1</strong>:
+        </p>
+        <ul class="space-y-4 text-left inline-block lg:block">
+          <li class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-gray-300">Khoảng cách tới Mặt Trời và vận tốc hiện tại.</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-gray-300">Độ trễ tín hiệu vô tuyến, hướng bay, ngày phóng.</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-gray-300">Dòng thời gian sứ mệnh và mốc cách Trái Đất một ngày ánh sáng.</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-[#030308] py-10 border-t border-gray-900">
+    <div class="max-w-7xl mx-auto px-4 space-y-6">
+      <div class="text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+          <img src="assets/images/Earth.png" alt="" class="w-6 h-6 object-contain">
+          <span class="font-semibold text-gray-300">Hệ Mặt Trời © 2026</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-500">
+          <a href="mailto:dinhduytoan2207@gmail.com" class="hover:text-white transition-colors">Hỗ trợ</a>
+          <a href="privacy.html" class="hover:text-white transition-colors">Chính sách quyền riêng tư</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors">Điều khoản sử dụng</a>
+        </div>
+      </div>
+      <p class="text-xs text-gray-600 leading-relaxed text-center sm:text-left">
+        Bản đồ bề mặt hành tinh của
+        <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener"
+          class="underline hover:text-gray-400">Solar System Scope</a>, giấy phép
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"
+          class="underline hover:text-gray-400">CC BY 4.0</a>.
+        Mô hình 3D tàu Voyager và dữ liệu khoa học do NASA cung cấp. Ứng dụng không được NASA xác nhận hay bảo trợ.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuButton.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) =>
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+      })
+    );
+  </script>
+</body>
+
+</html>
